@@ -31,6 +31,15 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
 
+    # Post-write read-back verification: confirm the file on disk
+    # is byte-identical to what we intended to write.
+    with open(out_path, "r", encoding="utf-8") as f:
+        on_disk = f.read()
+    if on_disk != ENTRY + "\n":
+        raise SystemExit(
+            f"read-back mismatch: {out_path} does not contain the entry"
+        )
+
     print(f"Wrote {len(ENTRY)}-char entry to {out_path}")
     print(f"Entry: {ENTRY}")
 
